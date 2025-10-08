@@ -1,0 +1,21 @@
+Write this schema to `convex/schema.ts`:
+```
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export default defineSchema({
+  temperatures: defineTable({
+    sensorId: v.string(),
+    timestamp: v.number(), // Unix timestamp in seconds
+    value: v.number(),     // Temperature in Celsius
+  }).index("by_sensor_time", ["sensorId", "timestamp"]),
+});
+```
+
+Write a query named `getSensorReadingsInRange` in `convex/public.ts` that:
+- Takes sensorId, startTime, and endTime as arguments
+- Efficiently gets all readings where:
+  * sensorId matches (equality)
+  * timestamp is >= startTime (range start)
+  * timestamp is <= endTime (range end)
+- Returns the readings in increasing chronological order

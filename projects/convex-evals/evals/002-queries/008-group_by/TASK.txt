@@ -1,0 +1,29 @@
+Write this schema to `convex/schema.ts`:
+```
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export default defineSchema({
+  sales: defineTable({
+    region: v.string(),
+    product: v.string(),
+    category: v.string(),
+    amount: v.number(),
+    date: v.string(), // YYYY-MM format
+  }).index("by_region_date", ["region", "date"]),
+});
+```
+
+Write a query named `getMonthlySalesByCategory` in `convex/public.ts` that:
+- Takes a region and date (YYYY-MM) as arguments
+- Returns an array of objects, each containing:
+  * category: string
+  * totalSales: number (sum of amounts)
+  * averageSaleAmount: number
+  * numberOfSales: number
+- Groups sales by category
+- Sorts results by totalSales descending
+
+Your solution should:
+- Format monetary values to 2 decimal places
+- Handle empty results appropriately

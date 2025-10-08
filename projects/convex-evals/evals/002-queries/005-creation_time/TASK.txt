@@ -1,0 +1,17 @@
+Write this schema to `convex/schema.ts`:
+```
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export default defineSchema({
+  comments: defineTable({
+    postId: v.string(),
+    author: v.string(),
+    text: v.string(),
+  }).index("by_post", ["postId"]),
+});
+```
+
+Write a query named `getPostComments` in `convex/public.ts` that:
+- Takes a postId as an argument
+- Efficiently returns all comments for that post in descending creation time order

@@ -1,0 +1,27 @@
+Write this schema to `convex/schema.ts`:
+```
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export default defineSchema({
+  articles: defineTable({
+    title: v.string(),
+    content: v.string(),
+    author: v.string(),
+    tags: v.array(v.string()),
+    isPublished: v.boolean(),
+  }).searchIndex("search_articles", {
+    searchField: "content",
+    filterFields: ["author", "isPublished"]
+  }),
+});
+```
+
+Write a query named `searchArticles` in `convex/public.ts` that:
+- Takes a searchTerm (string) and author (string) as arguments
+- Searches for all published articles that match the search term
+- Returns the top 10 matching articles with:
+  * title
+  * author
+  * preview (first 100 characters of content with no extra characters)
+  * tags
