@@ -1,4 +1,5 @@
 version = 1
+revision = 1
 requires-python = ">=3.12"
 
 [[package]]
@@ -319,7 +320,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "opik", specifier = ">=1.8.69" },
-    { name = "opik-optimizer", directory = "../../../opik/sdks/opik_optimizer" },
+    { name = "opik-optimizer", specifier = ">=2.0.1" },
 ]
 
 [[package]]
@@ -1214,8 +1215,8 @@ wheels = [
 
 [[package]]
 name = "opik-optimizer"
-version = "2.1.0"
-source = { directory = "../../../opik/sdks/opik_optimizer" }
+version = "2.0.1"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "datasets" },
     { name = "deap" },
@@ -1234,30 +1235,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "ujson" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "datasets" },
-    { name = "deap", specifier = ">=1.4.3" },
-    { name = "diskcache" },
-    { name = "dspy", specifier = "<3" },
-    { name = "gepa", specifier = ">=0.0.7" },
-    { name = "hf-xet" },
-    { name = "langgraph", marker = "extra == 'dev'" },
-    { name = "litellm" },
-    { name = "mcp", specifier = ">=1.0.0" },
-    { name = "opik", specifier = ">=1.7.17" },
-    { name = "optuna" },
-    { name = "pandas" },
-    { name = "pre-commit", marker = "extra == 'dev'" },
-    { name = "pydantic" },
-    { name = "pyrate-limiter" },
-    { name = "pytest", marker = "extra == 'dev'" },
-    { name = "pytest-cov", marker = "extra == 'dev'" },
-    { name = "rich" },
-    { name = "scikit-learn", marker = "extra == 'dev'" },
-    { name = "tqdm" },
-    { name = "ujson" },
+sdist = { url = "https://files.pythonhosted.org/packages/eb/0c/023e231695f45f46e7bc533763e8ea9ad0921905ccc9bc6dad8c15134a19/opik_optimizer-2.0.1.tar.gz", hash = "sha256:7c86cc089600793b58fd2197f69143e68b1a60f446ba32d6e92c46d093614c4a", size = 159495 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c8/d0/1c2e76553debd371502d272dbb1fa8f4e0007b63d96a60bf2af69ca703c9/opik_optimizer-2.0.1-py3-none-any.whl", hash = "sha256:6d8bc70509fcf07623d9eec503e2f4f75be31225f283169eeb277cc010988810", size = 183954 },
 ]
 
 [[package]]

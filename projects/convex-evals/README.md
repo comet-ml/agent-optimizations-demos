@@ -36,11 +36,15 @@ uv sync
 opik configure
 ```
 
-Once the environment is configured, you can run optimizations using:
+Once the environment is configured, you can run a baseline evaluation using:
 
 ```
 uv run optimization/evaluation.py
 ```
 
+and the optimizations using:
 
+```
+uv run optimization/optimization.py --optimizer gepa
+```
 *Last updated: 8th October*
