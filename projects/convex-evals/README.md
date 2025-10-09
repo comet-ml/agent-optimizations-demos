@@ -47,4 +47,5 @@ and the optimizations using:
 ```
 uv run optimization/optimization.py --optimizer gepa
 ```
+
 *Last updated: 8th October*
