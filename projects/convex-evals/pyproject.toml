@@ -1,7 +1,7 @@
 [project]
 name = "convex-evals-optimization"
 version = "0.1.0"
-description = "Add your description here"
+description = "Optimization of the Convex Evals prompt"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

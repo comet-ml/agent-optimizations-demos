@@ -21,8 +21,7 @@ The code is organized as:
     d. `optimization.py`: Runs optimization algorithms to improve the prompt
 
 > [!NOTE]
-> There are two metrics that are part of the Convex Evals repository (`ConvexDeployMetric` and `ConvexTestsMetric`) that
-have not yet been ported. We will add these soon.
+> There are two metrics that are part of the Convex Evals repository (`ConvexDeployMetric` and `ConvexTestsMetric`) that have not yet been ported. We will add these soon.
 
 ## Running Optimizations
 

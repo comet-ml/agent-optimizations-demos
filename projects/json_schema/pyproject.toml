@@ -1,0 +1,12 @@
+[project]
+name = "json-schema-optimization"
+version = "0.1.0"
+description = "Optimization of the json-schema dataset"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "jsonschema>=4.25.1",
+    "litellm==1.75.6",
+    "opik>=1.8.68",
+    "opik-optimizer>=2.1.0",
+]
