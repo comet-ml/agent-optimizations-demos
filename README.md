@@ -14,3 +14,4 @@ what you are working on to better understand how Agent Optimization can help.
 
 Current projects:
 1. `Convex evals`: [Convex](https://www.convex.dev/) is an open-source, reactive database that's the best platform for full-stack AI coding. [These evals](https://github.com/get-convex/convex-evals?tab=readme-ov-file) are used to tailor the [Convex AI rules](https://docs.convex.dev/ai/) you can find in their documentation
+2. `JSON Schema`: LangChain includes a [prompt](https://python.langchain.com/api_reference/_modules/langchain_core/output_parsers/pydantic.html#PydanticOutputParser.get_format_instructions) to generate JSON outputs that follow a specific schema that can be used for models that don't support tool calls or structured outputs natively. We optimize the prompt using JSON Schema Bench that is a [real world dataset of JSON schemas](https://github.com/guidance-ai/jsonschemabench) 
