@@ -16,6 +16,10 @@ Here is the output schema:
 {json_schema}
 ```
 ````
+and the task description is: `You need to generate a JSON object that matches the schema below.`
+
+We will run the evaluation and optimization using [`JSONSchemaBench`](https://github.com/guidance-ai/jsonschemabench) which is a dataset
+that includes a varied set of real world JSON schemas.
 
 ## Code structure
 
@@ -83,4 +87,5 @@ Here is the output schema (shown in a code block for readability only — do not
 {json_schema}
 ```
 ````
+
 *Last updated: 14th October*
