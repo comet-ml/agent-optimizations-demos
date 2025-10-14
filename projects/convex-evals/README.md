@@ -44,7 +44,7 @@ uv run optimization/evaluation.py
 and the optimizations using:
 
 ```
-uv run optimization/optimization.py --optimizer gepa
+uv run optimization/optimization.py --optimizer reflective
 ```
 
 *Last updated: 8th October*
