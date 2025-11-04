@@ -145,7 +145,10 @@ class ConvexCodegenMetric(base_metric.BaseMetric):
     def _generate_code(self, project_dir: str) -> score_result.ScoreResult:
         """Generate Convex code using convex codegen."""
         try:
-            cmd = ["bunx", "convex", "codegen", "--typecheck", "disable", "--init"]
+            # NOTE: We are using a specific version of the Convex CLI to avoid the issue
+            # with the fact that the latest version of the Convex CLI requires a deployment to be
+            # set.
+            cmd = ["bunx", "convex@1.16.0", "codegen", "--typecheck", "disable", "--init"]
             result = subprocess.run(
                 cmd,
                 cwd=project_dir,

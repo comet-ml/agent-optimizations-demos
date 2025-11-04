@@ -40,20 +40,19 @@ if __name__ == "__main__":
     
     if args.optimizer == 'gepa':
         optimizer = opik_optimizer.GepaOptimizer(
-            model="gpt-4.1",
-            reflection_model="openai/gpt-5"
+            model="openai/gpt-5"
         )
     elif args.optimizer == 'evolutionary':
         optimizer = opik_optimizer.EvolutionaryOptimizer(
-            reasoning_model="openai/gpt-5"
+            model="openai/gpt-5"
         )
     elif args.optimizer == 'metaprompt':
         optimizer = opik_optimizer.MetaPromptOptimizer(
-            reasoning_model="openai/gpt-5"
+            model="openai/gpt-5"
         )
     elif args.optimizer == 'reflective':
-        optimizer = opik_optimizer.ReflectiveOptimizer(
-            reasoning_model="openai/gpt-5"
+        optimizer = opik_optimizer.HierarchicalReflectiveOptimizer(
+            model="openai/gpt-5"
         )
     else:
         raise ValueError(f"Invalid optimizer: {args.optimizer}")
