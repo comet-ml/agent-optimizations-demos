@@ -5,21 +5,6 @@ from opik_optimizer import ChatPrompt
 from prompt import USER_PROMPT, SYSTEM_PROMPT, EXAMPLES, CODING_STANDARDS
 from metrics.metrics import ConvexTypecheckMetric
 
-# Define the prompt to optimize
-prompt = ChatPrompt(
-    name="Convex AI rules",
-    messages=[
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": USER_PROMPT.format(
-                    examples=EXAMPLES,
-                    coding_standards=CODING_STANDARDS,
-                    input="{input}"
-                 )
-        }
-    ],
-    model="gpt-4.1"
-)
-
 # Define the dataset to optimize the prompt on
 opik_client = opik.Opik()
 dataset = opik_client.get_or_create_dataset("convex_evals")
@@ -35,8 +20,25 @@ if __name__ == "__main__":
     parser.add_argument('--optimizer', type=str, default='gepa', 
                         choices=['gepa', 'evolutionary', 'metaprompt', 'reflective'],
                         help='Optimization algorithm to use (default: gepa)')
+    parser.add_argument('--model', type=str, default='gpt-4.1',
+                        help='Model to optimize the prompt for (default: gpt-4.1)')
 
     args = parser.parse_args()
+
+    # Define the prompt to optimize
+    prompt = ChatPrompt(
+        name="Convex AI rules",
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": USER_PROMPT.format(
+                        examples=EXAMPLES,
+                        coding_standards=CODING_STANDARDS,
+                        input="{input}"
+                     )
+            }
+        ],
+        model=args.model
+    )
     
     if args.optimizer == 'gepa':
         optimizer = opik_optimizer.GepaOptimizer(

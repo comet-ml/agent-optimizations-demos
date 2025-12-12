@@ -1,0 +1,3 @@
+[submodule "projects/next-evals/next-evals-oss"]
+	path = projects/next-evals/next-evals-oss
+	url = https://github.com/vercel/next-evals-oss.git

@@ -1,0 +1,12 @@
+[project]
+name = "next-evals-optimization"
+version = "0.1.0"
+description = "Optimization of Next.js Evals prompts using Opik"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "opik>=1.8.69",
+    "opik-optimizer==3.0.0rc1",
+    "litellm>=1.0.0",
+]
+
